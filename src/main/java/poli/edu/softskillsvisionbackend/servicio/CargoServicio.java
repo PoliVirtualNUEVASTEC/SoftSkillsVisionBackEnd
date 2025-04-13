@@ -1,0 +1,36 @@
+package poli.edu.softskillsvisionbackend.servicio;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import poli.edu.softskillsvisionbackend.modelo.Cargo;
+import poli.edu.softskillsvisionbackend.repositorio.CargoRepositorio;
+import poli.edu.softskillsvisionbackend.servicio.interfaces.ICargoServicio;
+
+import java.util.List;
+
+@Service
+public class CargoServicio implements ICargoServicio {
+
+	@Autowired
+	CargoRepositorio cargoRepositorio;
+
+	@Override
+	public List<Cargo> listar() {
+		return cargoRepositorio.findAll();
+	}
+
+	@Override
+	public Cargo getCargoPorId(int id) {
+		return cargoRepositorio.findById(id).orElse(null);
+	}
+
+	@Override
+	public Cargo saveCargoServicio(Cargo cargo) {
+		return cargoRepositorio.save(cargo);
+	}
+
+	@Override
+	public void deleteCargo(int id) {
+		cargoRepositorio.deleteById(id);
+	}
+}
