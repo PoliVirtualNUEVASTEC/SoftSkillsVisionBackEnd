@@ -1,11 +1,19 @@
 package poli.edu.softskillsvisionbackend.servicio;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.*;
 import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestTemplate;
 import poli.edu.softskillsvisionbackend.modelo.Emocion;
+import poli.edu.softskillsvisionbackend.modelo.EmocionHelper;
 import poli.edu.softskillsvisionbackend.repositorio.EmocionRepositorio;
 import poli.edu.softskillsvisionbackend.servicio.interfaces.IEmocionServicio;
 
+import javax.swing.text.html.parser.Entity;
+import java.io.UnsupportedEncodingException;
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 @Service
@@ -13,6 +21,12 @@ public class EmocionServicio implements IEmocionServicio {
 
 	@Autowired
 	EmocionRepositorio emocionRepositorio;
+	private RestTemplate restTemplate = new RestTemplate();
+
+	public EmocionServicio(RestTemplate restTemplate) {
+		this.restTemplate = restTemplate;
+
+	}
 
 	@Override
 	public List<Emocion> listar() {
@@ -32,5 +46,19 @@ public class EmocionServicio implements IEmocionServicio {
 	@Override
 	public void deleteEmocion(int id) {
 		emocionRepositorio.deleteById(id);
+	}
+
+	public EmocionHelper[] getEmocion(String file_id, String url) {
+		try {
+			String encodedPath = URLEncoder.encode(file_id, StandardCharsets.UTF_8.toString());
+			url = url + encodedPath;
+			//url = "http://localhost:8000/emotions?file_id=" + encodedPath;
+			var rest = restTemplate.getForObject(url, EmocionHelper[].class);
+
+			return rest;
+		} catch (UnsupportedEncodingException e) {
+			e.printStackTrace();
+			return new EmocionHelper[0];
+		}
 	}
 }

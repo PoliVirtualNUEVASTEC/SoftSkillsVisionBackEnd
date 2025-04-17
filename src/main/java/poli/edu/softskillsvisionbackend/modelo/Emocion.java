@@ -1,5 +1,6 @@
 package poli.edu.softskillsvisionbackend.modelo;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.persistence.*;
 import lombok.*;
 
@@ -13,6 +14,8 @@ public class Emocion {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	private int id;
-	private String nombre;
-	private String descripcion;
+	@JsonProperty("emotion")
+	private String emotion;
+	@JsonProperty("score")
+	private double score;
 }
