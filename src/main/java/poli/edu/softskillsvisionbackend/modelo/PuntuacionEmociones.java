@@ -21,9 +21,9 @@ public class PuntuacionEmociones {
 	private Candidato candidato;
 	private float puntuacion_felicidad;
 	private float puntuacion_enojo;
-	private float puntuacion_disgusto;
+	private float puntuacion_desagrado;
 	private float puntuacion_miedo;
 	private float puntuacion_tristeza;
 	private float puntuacion_sorpresa;
-	private float puntuacion_;
+	private float puntuacion_neutro;
 }

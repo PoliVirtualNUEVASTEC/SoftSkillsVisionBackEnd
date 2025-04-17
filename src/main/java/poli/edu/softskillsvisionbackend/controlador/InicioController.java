@@ -5,6 +5,8 @@ import poli.edu.softskillsvisionbackend.modelo.Emocion;
 import poli.edu.softskillsvisionbackend.modelo.EmocionHelper;
 import poli.edu.softskillsvisionbackend.servicio.EmocionServicio;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api")
 public class InicioController {
@@ -16,7 +18,7 @@ public class InicioController {
 	}
 
 	@GetMapping("/getEmociones")
-	public EmocionHelper[] getEmociones(@RequestParam String file_id){
+	public List<EmocionHelper> getEmociones(@RequestParam String file_id){
 		var json = emocionServicio.getEmocion(file_id, "http://localhost:8000/analyze-drive?file_id=");
 		return json;
 	}

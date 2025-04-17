@@ -14,6 +14,8 @@ import javax.swing.text.html.parser.Entity;
 import java.io.UnsupportedEncodingException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.Collections;
 import java.util.List;
 
 @Service
@@ -48,17 +50,17 @@ public class EmocionServicio implements IEmocionServicio {
 		emocionRepositorio.deleteById(id);
 	}
 
-	public EmocionHelper[] getEmocion(String file_id, String url) {
+	public List<EmocionHelper> getEmocion(String file_id, String url) {
 		try {
 			String encodedPath = URLEncoder.encode(file_id, StandardCharsets.UTF_8.toString());
 			url = url + encodedPath;
-			//url = "http://localhost:8000/emotions?file_id=" + encodedPath;
 			var rest = restTemplate.getForObject(url, EmocionHelper[].class);
+			var list = Arrays.stream(rest).toList();
 
-			return rest;
+			return list;
 		} catch (UnsupportedEncodingException e) {
 			e.printStackTrace();
-			return new EmocionHelper[0];
+			return Collections.emptyList();
 		}
 	}
 }
