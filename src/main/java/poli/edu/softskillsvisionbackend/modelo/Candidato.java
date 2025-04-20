@@ -5,7 +5,6 @@ import lombok.*;
 
 import java.time.LocalDate;
 @Entity
-@NoArgsConstructor
 @AllArgsConstructor
 @Getter
 @Setter
@@ -24,4 +23,32 @@ public class Candidato {
 	LocalDate fechaNacimiento;
 	String genero;
 
+	public void setPrimerNombreApellidoFromVideoname(String nombreVideo) {
+		String[] splitNombre = nombreVideo.split("_");
+		this.primerNombre = splitNombre[0];
+		this.primerApellido = splitNombre[1];
+	}
+
+	public Candidato() {
+		this.segundoApellido = "";
+		this.segundoNombre = "";
+		this.correo = "";
+		this.consentimientoDatos = false;
+		this.fechaRegistro = LocalDate.now();
+		this.fechaNacimiento = LocalDate.now();
+		this.genero = genero;
+	}
+	public Candidato (Candidato candidato){
+		this.id = candidato.getId();
+		this.primerApellido = candidato.getPrimerApellido();
+		this.segundoApellido = candidato.getSegundoApellido();
+		this.primerNombre = candidato.getPrimerNombre();
+		this.segundoNombre = candidato.getSegundoNombre();
+		this.correo = candidato.getCorreo();
+		this.consentimientoDatos = candidato.isConsentimientoDatos();
+		this.fechaRegistro = candidato.getFechaRegistro();
+		this.fechaNacimiento = candidato.getFechaNacimiento();
+		this.genero = candidato.getGenero();
+		
+	}
 }

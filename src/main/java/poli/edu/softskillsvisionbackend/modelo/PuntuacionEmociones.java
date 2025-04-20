@@ -19,11 +19,24 @@ public class PuntuacionEmociones {
 			foreignKey = @ForeignKey(name = "id_candidato")
 	)
 	private Candidato candidato;
-	private float puntuacion_felicidad;
-	private float puntuacion_enojo;
-	private float puntuacion_desagrado;
-	private float puntuacion_miedo;
-	private float puntuacion_tristeza;
-	private float puntuacion_sorpresa;
-	private float puntuacion_neutro;
+	private double puntuacion_felicidad;
+	private double puntuacion_enojo;
+	private double puntuacion_desagrado;
+	private double puntuacion_miedo;
+	private double puntuacion_tristeza;
+	private double puntuacion_sorpresa;
+	private double puntuacion_neutro;
+
+	public PuntuacionEmociones(PuntuacionEmociones puntuacionEmociones) {
+		this.id = puntuacionEmociones.getId();
+		this.candidato = puntuacionEmociones.getCandidato();
+		this.puntuacion_felicidad = puntuacionEmociones.getPuntuacion_felicidad();
+		this.puntuacion_enojo = puntuacionEmociones.getPuntuacion_enojo();
+		this.puntuacion_desagrado = puntuacionEmociones.getPuntuacion_desagrado();
+		this.puntuacion_miedo = puntuacionEmociones.getPuntuacion_miedo();
+		this.puntuacion_tristeza = puntuacionEmociones.getPuntuacion_tristeza();
+		this.puntuacion_sorpresa = puntuacionEmociones.getPuntuacion_sorpresa();
+		this.puntuacion_neutro = puntuacionEmociones.getPuntuacion_neutro();
+	}
+
 }

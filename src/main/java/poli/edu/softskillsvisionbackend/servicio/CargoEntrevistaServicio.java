@@ -2,10 +2,7 @@ package poli.edu.softskillsvisionbackend.servicio;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import poli.edu.softskillsvisionbackend.modelo.Cargo;
-import poli.edu.softskillsvisionbackend.modelo.CargoEntrevista;
-import poli.edu.softskillsvisionbackend.modelo.CargoHabilidadesRequerida;
-import poli.edu.softskillsvisionbackend.modelo.HabilidadesBlandas;
+import poli.edu.softskillsvisionbackend.modelo.*;
 import poli.edu.softskillsvisionbackend.repositorio.CargoEntrevistaRepositorio;
 import poli.edu.softskillsvisionbackend.servicio.interfaces.ICargoEntrevistaServicio;
 
@@ -37,12 +34,12 @@ public class CargoEntrevistaServicio implements ICargoEntrevistaServicio {
 		cargoEntrevistaRepositorio.deleteById(id);
 	}
 
-	public List<CargoHabilidadesRequerida> findByCargo(Cargo cargo) {
+	public List<CargoEntrevista> findByCargo(Cargo cargo) {
 		return cargoEntrevistaRepositorio.findByCargo(cargo);
 	}
 
-	public List<CargoHabilidadesRequerida> findByCargo_Id(HabilidadesBlandas habilidadesBlandas) {
-		return cargoEntrevistaRepositorio.findByHabilidadesBlandas(habilidadesBlandas);
+	public List<CargoEntrevista> findByCargo_Id(Entrevista entrevista) {
+		return cargoEntrevistaRepositorio.findByEntrevista(entrevista);
 
 	}
 }
