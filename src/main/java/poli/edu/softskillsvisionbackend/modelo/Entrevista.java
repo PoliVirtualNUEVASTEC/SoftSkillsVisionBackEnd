@@ -23,5 +23,5 @@ public class Entrevista {
 	private LocalDate fecha;
 	private String urlGrabacion;
 	private String estado;
-	private LocalDate fehcaRegistro;
+	private LocalDate fechaRegistro;
 }

@@ -2,14 +2,14 @@ package poli.edu.softskillsvisionbackend.servicio;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import poli.edu.softskillsvisionbackend.modelo.Candidato;
-import poli.edu.softskillsvisionbackend.modelo.EmocionHelper;
-import poli.edu.softskillsvisionbackend.modelo.PuntuacionEmociones;
+import poli.edu.softskillsvisionbackend.modelo.*;
 import poli.edu.softskillsvisionbackend.repositorio.PuntuacionEmocionesRepositorio;
 import poli.edu.softskillsvisionbackend.servicio.interfaces.IPuntuacionEmocionesServicio;
 
 import java.time.LocalDate;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 @Service
 public class PuntuacionEmocionesServicio implements IPuntuacionEmocionesServicio {
@@ -19,10 +19,24 @@ public class PuntuacionEmocionesServicio implements IPuntuacionEmocionesServicio
 
 	private Candidato candidato;
 	private PuntuacionEmociones puntuacionEmociones;
+	private Entrevista entrevista;
+	private SesionAnalisisFacial sesionAnalisisFacial;
+	private CargoEntrevista cargoEntrevista;
+	private Cargo cargo = new Cargo();
+
 	@Autowired
 	private CandidatoServicio candidatoServicio;
 	@Autowired
 	private EmocionServicio emocionServicio;
+	@Autowired
+	private EntrevistaServicio entrevistaServicio;
+	@Autowired
+	private SesionAnalisisFacialServicio sesionAnalisisFacialServicio;
+	@Autowired
+	private  CargoEntrevistaServicio cargoEntrevistaServicio;
+	@Autowired
+	private CargoServicio cargoServicio;
+
 
 	@Override
 	public List<PuntuacionEmociones> listar() {
@@ -52,9 +66,12 @@ public class PuntuacionEmocionesServicio implements IPuntuacionEmocionesServicio
 		return puntuacionEmocionesRepositorio.findByCandidato_Id(idCandidato);
 	}
 
-	public void saveCandidatoAndPuntuacion (List<EmocionHelper> listaEmociones, String file_id, Boolean reproceso, Candidato candidato, PuntuacionEmociones puntuacionEmociones){
+	public void saveCandidatoAndPuntuacion (List<EmocionHelper> listaEmociones, String file_id, Boolean reproceso, Candidato candidato, PuntuacionEmociones puntuacionEmociones, int id_cargo){
 
 		String nombreVideo = "";
+		entrevista = new Entrevista();
+		String regex = ".*?_.*?_(\\d{4}-\\d{2}-\\d{2})\\..*";
+		Pattern pattern = Pattern.compile(regex);
 
 		for (int i = 0; i < listaEmociones.size(); i++) {
 			if (!reproceso) {
@@ -107,6 +124,29 @@ public class PuntuacionEmocionesServicio implements IPuntuacionEmocionesServicio
 			}else{
 				this.candidatoServicio.saveCandidato(candidato);
 				savePuntuacionEmociones(puntuacionEmociones);
+				entrevista.setCandidato(candidato);
+				Matcher matcher = pattern.matcher(nombreVideo);
+
+				if (matcher.find()) {
+					String fecha = matcher.group(1);
+					entrevista.setFecha(LocalDate.parse(fecha));
+				}
+				entrevista.setUrlGrabacion("http://localhost:8000/analyze-drive?file_id=" + file_id);
+				entrevista.setEstado("Procesado");
+				entrevista.setFechaRegistro(LocalDate.now());
+				entrevistaServicio.saveEntrevista(entrevista);
+				sesionAnalisisFacial = new SesionAnalisisFacial();
+				sesionAnalisisFacial.setEntrevista(entrevista);
+				sesionAnalisisFacial.setModeloIA_version("face_landmarker_v2_with_blendshapes");
+
+				sesionAnalisisFacialServicio.saveSesionAnalisisFacial(sesionAnalisisFacial);
+
+				cargo = cargoServicio.getCargoPorId(id_cargo);
+				cargoEntrevista.setCargo(cargo);
+				cargoEntrevista.setEntrevista(entrevista);
+				
+
+
 			}
 			nombreVideo = "";
 		}

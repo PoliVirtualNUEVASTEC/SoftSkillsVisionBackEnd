@@ -1,8 +1,11 @@
 package poli.edu.softskillsvisionbackend.servicio;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import poli.edu.softskillsvisionbackend.modelo.Cargo;
+import poli.edu.softskillsvisionbackend.modelo.PuntuacionEmociones;
 import poli.edu.softskillsvisionbackend.repositorio.CargoRepositorio;
 import poli.edu.softskillsvisionbackend.servicio.interfaces.ICargoServicio;
 
@@ -32,5 +35,11 @@ public class CargoServicio implements ICargoServicio {
 	@Override
 	public void deleteCargo(int id) {
 		cargoRepositorio.deleteById(id);
+	}
+
+	public Page<Cargo> listar(Pageable pageable){
+
+
+		return cargoRepositorio.findAll(pageable).map(cargo -> new Cargo(cargo));
 	}
 }
