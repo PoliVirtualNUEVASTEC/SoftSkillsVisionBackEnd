@@ -27,4 +27,6 @@ public class EmocionHabilidadesBlandas {
 			foreignKey = @ForeignKey(name = "id_habilidad")
 			)
 	private HabilidadesBlandas habilidadesBlandas;
+	private double rango_min;
+	private double rango_max;
 }

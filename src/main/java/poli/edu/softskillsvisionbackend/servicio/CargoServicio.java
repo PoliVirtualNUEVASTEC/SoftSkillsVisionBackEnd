@@ -39,7 +39,7 @@ public class CargoServicio implements ICargoServicio {
 
 	public Page<Cargo> listar(Pageable pageable){
 
-
-		return cargoRepositorio.findAll(pageable).map(cargo -> new Cargo(cargo));
+		Page<Cargo> listPageCargo = cargoRepositorio.findAll(pageable).map(cargo -> new Cargo(cargo));
+		return listPageCargo;
 	}
 }
