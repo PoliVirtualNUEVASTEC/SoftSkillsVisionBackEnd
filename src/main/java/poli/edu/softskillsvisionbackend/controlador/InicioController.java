@@ -8,8 +8,9 @@ import poli.edu.softskillsvisionbackend.repositorio.PuntuacionEmocionesRepositor
 import poli.edu.softskillsvisionbackend.servicio.CandidatoServicio;
 import poli.edu.softskillsvisionbackend.servicio.EmocionServicio;
 import poli.edu.softskillsvisionbackend.servicio.PuntuacionEmocionesServicio;
+import poli.edu.softskillsvisionbackend.servicio.RelacionEmocionHabilidadServicio;
 
-import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @RestController
@@ -23,13 +24,19 @@ public class InicioController {
 	private PuntuacionEmociones puntuacionEmociones;
 	private CandidatoServicio candidatoServicio;
 	private PuntuacionEmocionesServicio puntuacionEmocionesServicio;
+	private RelacionEmocionHabilidadServicio relacionEmocionHabilidadServicio;
 
 
-	public InicioController(EmocionServicio emocionServicio, CandidatoServicio candidatoServicio, PuntuacionEmocionesServicio puntuacionEmocionesServicio, PuntuacionEmocionesRepositorio puntuacionEmocionesRepositorio) {
+	public InicioController(EmocionServicio emocionServicio,
+							CandidatoServicio candidatoServicio,
+							PuntuacionEmocionesServicio puntuacionEmocionesServicio,
+							PuntuacionEmocionesRepositorio puntuacionEmocionesRepositorio,
+							RelacionEmocionHabilidadServicio relacionEmocionHabilidadServicio) {
 		this.emocionServicio = emocionServicio;
 		this.candidatoServicio = candidatoServicio;
 		this.puntuacionEmocionesServicio = puntuacionEmocionesServicio;
 		this.puntuacionEmocionesRepositorio = puntuacionEmocionesRepositorio;
+		this.relacionEmocionHabilidadServicio = relacionEmocionHabilidadServicio;
 	}
 
 	//Petición al servicio de Python de analisis facial y obtención de emociones
@@ -45,6 +52,13 @@ public class InicioController {
 	public Page<PuntuacionEmociones> getCandidatos(@RequestParam(defaultValue = "0") int page,
 										 @RequestParam(defaultValue = "10") int size){
 		return candidatoServicio.listar(PageRequest.of(page, size));
+	}
+
+	@GetMapping("/RelacionEmocionConHabilidad")
+	public List<CandidatoHabilidadBlandaHelper> habilidadesConHabilidad(){
+		List<CandidatoHabilidadBlandaHelper> listaCandidatoHabilidadBlandaHelper = new ArrayList<>();
+		listaCandidatoHabilidadBlandaHelper = relacionEmocionHabilidadServicio.comparePuntuacionToRango();
+		return listaCandidatoHabilidadBlandaHelper;
 	}
 
 }

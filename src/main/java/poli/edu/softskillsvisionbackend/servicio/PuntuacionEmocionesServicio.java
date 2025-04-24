@@ -85,33 +85,33 @@ public class PuntuacionEmocionesServicio implements IPuntuacionEmocionesServicio
 			double puntuacion = 0.00000;
 
 			for (int j = 0; j < listaEmociones.get(i).getEmocions().size(); j++) {
-				switch (listaEmociones.get(i).getEmocions().get(j).getEmotion()) {
-					case "Neutro" :
-						puntuacion = listaEmociones.get(i).getEmocions().get(j).getScore();
+				switch (listaEmociones.get(i).getEmocions().get(j).getEmotion().toUpperCase()) {
+					case  "NEUTRO":
+						puntuacion = 100*listaEmociones.get(i).getEmocions().get(j).getScore();
 						puntuacionEmociones.setPuntuacion_neutro(puntuacion);
 						break;
-					case "Feliz":
-						puntuacion = listaEmociones.get(i).getEmocions().get(j).getScore();
+					case "FELICIDAD":
+						puntuacion = 100*listaEmociones.get(i).getEmocions().get(j).getScore();
 						puntuacionEmociones.setPuntuacion_felicidad(puntuacion);
 						break;
-					case "Triste" :
-						puntuacion = listaEmociones.get(i).getEmocions().get(j).getScore();
+					case "TRISTEZA" :
+						puntuacion = 100*listaEmociones.get(i).getEmocions().get(j).getScore();
 						puntuacionEmociones.setPuntuacion_tristeza(puntuacion);
 						break;
-					case "Enfadado":
-						puntuacion = listaEmociones.get(i).getEmocions().get(j).getScore();
+					case "ENOJO":
+						puntuacion = 100*listaEmociones.get(i).getEmocions().get(j).getScore();
 						puntuacionEmociones.setPuntuacion_enojo(puntuacion);
 						break;
-					case "Miedo":
-						puntuacion = listaEmociones.get(i).getEmocions().get(j).getScore();
+					case "MIEDO":
+						puntuacion = 100*listaEmociones.get(i).getEmocions().get(j).getScore();
 						puntuacionEmociones.setPuntuacion_miedo(puntuacion);
 						break;
-					case "Desagrado" :
-						puntuacion = listaEmociones.get(i).getEmocions().get(j).getScore();
+					case "DESAGRADO" :
+						puntuacion = 100*listaEmociones.get(i).getEmocions().get(j).getScore();
 						puntuacionEmociones.setPuntuacion_desagrado(puntuacion);
 						break;
-					case "Sorpresa":
-						puntuacion = listaEmociones.get(i).getEmocions().get(j).getScore();
+					case "SORPRESA":
+						puntuacion = 100*listaEmociones.get(i).getEmocions().get(j).getScore();
 						puntuacionEmociones.setPuntuacion_sorpresa(puntuacion);
 						break;
 				}

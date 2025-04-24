@@ -4,8 +4,6 @@ import jakarta.persistence.*;
 import lombok.*;
 
 @Entity
-@NoArgsConstructor
-@AllArgsConstructor
 @Getter
 @Setter
 @Table(name = "puntuacion_emociones")
@@ -39,4 +37,18 @@ public class PuntuacionEmociones {
 		this.puntuacion_neutro = puntuacionEmociones.getPuntuacion_neutro();
 	}
 
+	public PuntuacionEmociones() {
+
+	}
+
+	public PuntuacionEmociones(Candidato candidato, double puntuacion_felicidad, double puntuacion_enojo, double puntuacion_desagrado, double puntuacion_miedo, double puntuacion_tristeza, double puntuacion_sorpresa, double puntuacion_neutro) {
+		this.candidato = candidato;
+		this.puntuacion_felicidad = puntuacion_felicidad;
+		this.puntuacion_enojo = puntuacion_enojo;
+		this.puntuacion_desagrado = puntuacion_desagrado;
+		this.puntuacion_miedo = puntuacion_miedo;
+		this.puntuacion_tristeza = puntuacion_tristeza;
+		this.puntuacion_sorpresa = puntuacion_sorpresa;
+		this.puntuacion_neutro = puntuacion_neutro;
+	}
 }
