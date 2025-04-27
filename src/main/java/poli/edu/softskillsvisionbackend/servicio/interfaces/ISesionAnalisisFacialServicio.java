@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface ISesionAnalisisFacialServicio {
 	public List<SesionAnalisisFacial> listar();
-	public SesionAnalisisFacial getSesionAnalisisFacialPorId(int id);
+	public SesionAnalisisFacial getSesionAnalisisFacialPorId(int id_sesion_analisis_facial);
 	public SesionAnalisisFacial saveSesionAnalisisFacial(SesionAnalisisFacial sesionAnalisisFacial);
-	public void deleteSesionAnalisisFacial(int id);
+	public void deleteSesionAnalisisFacial(int id_sesion_analisis_facial);
 }

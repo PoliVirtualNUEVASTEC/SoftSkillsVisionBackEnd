@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface IEntrevistaServicio {
 	public List<Entrevista> listar();
-	public Entrevista getEntrevistaPorId(int id);
+	public Entrevista getEntrevistaPorId(int id_entrevista);
 	public Entrevista saveEntrevista(Entrevista entrevista);
-	public void deleteEntrevista(int id);
+	public void deleteEntrevista(int id_entrevista);
 }

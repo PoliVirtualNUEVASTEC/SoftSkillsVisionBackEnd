@@ -8,7 +8,5 @@ import java.util.List;
 
 public interface SesionAnalisisFacialRepositorio extends JpaRepository<SesionAnalisisFacial, Integer> {
 
-	List<SesionAnalisisFacial> findByEntrevista(Entrevista entrevista);
-
-	List<SesionAnalisisFacial> findByEntrevista_Id(Integer idEntrevista);
+	SesionAnalisisFacial findByEntrevista(Entrevista entrevista);
 }

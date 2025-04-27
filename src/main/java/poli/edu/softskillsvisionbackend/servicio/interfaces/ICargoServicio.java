@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface ICargoServicio {
 	public List<Cargo> listar();
-	public Cargo getCargoPorId(int id);
+	public Cargo getCargoPorId(int id_cargo);
 	public Cargo saveCargoServicio(Cargo cargo);
-	public void deleteCargo(int id);
+	public void deleteCargo(int id_cargo);
 }

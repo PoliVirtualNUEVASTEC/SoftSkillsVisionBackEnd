@@ -13,18 +13,18 @@ import lombok.*;
 public class EmocionHabilidadesBlandas {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private int id;
+	private int id_emocion_habilidad_blanda;
 	@ManyToOne
 	@JoinColumn(
 			name = "id_emocion",
-			foreignKey = @ForeignKey(name = "id_emocion")
+			foreignKey = @ForeignKey(name = "fk_id_emocion")
 			)
 	private Emocion emocion;
 
 	@ManyToOne
 	@JoinColumn(
 			name = "id_habilidad",
-			foreignKey = @ForeignKey(name = "id_habilidad")
+			foreignKey = @ForeignKey(name = "fk_id_habilidad")
 			)
 	private HabilidadesBlandas habilidadesBlandas;
 	private double rango_min;

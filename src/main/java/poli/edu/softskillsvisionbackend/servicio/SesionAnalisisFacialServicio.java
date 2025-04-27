@@ -22,8 +22,8 @@ public class SesionAnalisisFacialServicio implements ISesionAnalisisFacialServic
 	}
 
 	@Override
-	public SesionAnalisisFacial getSesionAnalisisFacialPorId(int id) {
-		return sesionAnalisisFacialRepositorio.findById(id).orElse(null);
+	public SesionAnalisisFacial getSesionAnalisisFacialPorId(int id_sesion_analisis_facial) {
+		return sesionAnalisisFacialRepositorio.findById(id_sesion_analisis_facial).orElse(null);
 	}
 
 	@Override
@@ -32,16 +32,14 @@ public class SesionAnalisisFacialServicio implements ISesionAnalisisFacialServic
 	}
 
 	@Override
-	public void deleteSesionAnalisisFacial(int id) {
-		sesionAnalisisFacialRepositorio.deleteById(id);
+	public void deleteSesionAnalisisFacial(int id_sesion_analisis_facial) {
+		sesionAnalisisFacialRepositorio.deleteById(id_sesion_analisis_facial);
 	}
 
-	public List<SesionAnalisisFacial> findByEntrevista(Entrevista entrevista){
+	public SesionAnalisisFacial findByEntrevista(Entrevista entrevista){
 		return sesionAnalisisFacialRepositorio.findByEntrevista(entrevista);
 
 	}
 
-	public List<SesionAnalisisFacial> findByEntrevista_Id(Integer idEntrevista){
-		return sesionAnalisisFacialRepositorio.findByEntrevista_Id(idEntrevista);
-	}
+
 }

@@ -29,18 +29,19 @@ public class CandidatoServicio implements ICandidatoServicio {
 	}
 
 	@Override
-	public Candidato getCandidatoPorId(int id) {
-		return candidatoRepositorio.findById(id).orElse(null);
+	public Candidato getCandidatoPorId(int id_candidato) {
+		return candidatoRepositorio.findById(id_candidato).orElse(null);
 	}
 
 	@Override
 	public Candidato saveCandidato(Candidato candidato) {
+
 		return candidatoRepositorio.save(candidato);
 	}
 
 	@Override
-	public void deleteCandidato(int id) {
-		candidatoRepositorio.deleteById(id);
+	public void deleteCandidato(int id_candidato) {
+		candidatoRepositorio.deleteById(id_candidato);
 	}
 
 	public Page<PuntuacionEmociones> listar(Pageable pageable){

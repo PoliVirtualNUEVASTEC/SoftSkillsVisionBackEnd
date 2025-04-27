@@ -41,11 +41,10 @@ public class InicioController {
 
 	//Petición al servicio de Python de analisis facial y obtención de emociones
 	@GetMapping("/getEmociones")
-	public void getEmociones(@RequestParam String file_id,@RequestParam int id_cargo){
+	public void getEmociones(@RequestParam String file_id, @RequestParam int id_cargo){
 		List<EmocionHelper> listaEmociones = emocionServicio.getEmocion(file_id, "http://localhost:8000/analyze-drive?file_id=");
-		puntuacionEmocionesServicio.saveCandidatoAndPuntuacion(listaEmociones, file_id, false,null, null, id_cargo);
 
-
+		puntuacionEmocionesServicio.saveCandidatoAndPuntuacion(listaEmociones, file_id, id_cargo);
 	}
 
 	@GetMapping("/getCandidatos")

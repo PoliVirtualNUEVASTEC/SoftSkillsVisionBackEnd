@@ -23,8 +23,8 @@ public class CargoServicio implements ICargoServicio {
 	}
 
 	@Override
-	public Cargo getCargoPorId(int id) {
-		return cargoRepositorio.findById(id).orElse(null);
+	public Cargo getCargoPorId(int id_cargo) {
+		return cargoRepositorio.findById(id_cargo).orElse(null);
 	}
 
 	@Override
@@ -33,8 +33,8 @@ public class CargoServicio implements ICargoServicio {
 	}
 
 	@Override
-	public void deleteCargo(int id) {
-		cargoRepositorio.deleteById(id);
+	public void deleteCargo(int id_cargo) {
+		cargoRepositorio.deleteById(id_cargo);
 	}
 
 	public Page<Cargo> listar(Pageable pageable){

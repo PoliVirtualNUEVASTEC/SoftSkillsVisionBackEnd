@@ -11,15 +11,7 @@ public interface CargoHabilidadesRequeridaRepositorio extends JpaRepository<Carg
 	// Buscar por objeto Cargo
 	List<CargoHabilidadesRequerida> findByCargo(Cargo cargo);
 
-	// Buscar por ID de Cargo
-	List<CargoHabilidadesRequerida> findByCargo_Id(Integer idCargo);
-
 	// Buscar por objeto Habilidad
 	List<CargoHabilidadesRequerida> findByHabilidadesBlandas(HabilidadesBlandas habilidad);
 
-	// Buscar por ID de Habilidad
-	List<CargoHabilidadesRequerida> findByHabilidadesBlandas_Id(Integer idHabilidad);
-
-	// Buscar por ambos (Cargo y Habilidad)
-	List<CargoHabilidadesRequerida> findByCargo_IdAndHabilidadesBlandas_Id(Integer idCargo, Integer idHabilidad);
 }

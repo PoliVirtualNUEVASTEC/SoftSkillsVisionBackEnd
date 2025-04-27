@@ -12,7 +12,7 @@ import java.time.LocalDate;
 public class Candidato {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private int id;
+	private int id_candidato;
 	private String primerApellido;
 	private String segundoApellido;
 	private String primerNombre;
@@ -39,7 +39,7 @@ public class Candidato {
 		this.genero = genero;
 	}
 	public Candidato (Candidato candidato){
-		this.id = candidato.getId();
+		this.id_candidato = candidato.getId_candidato();
 		this.primerApellido = candidato.getPrimerApellido();
 		this.segundoApellido = candidato.getSegundoApellido();
 		this.primerNombre = candidato.getPrimerNombre();

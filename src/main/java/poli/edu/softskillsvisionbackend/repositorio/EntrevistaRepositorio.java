@@ -8,7 +8,7 @@ import poli.edu.softskillsvisionbackend.modelo.Entrevista;
 import java.util.List;
 
 public interface EntrevistaRepositorio extends JpaRepository<Entrevista, Integer> {
-	List<Candidato> findByCandidato(Candidato candidato);
+	Entrevista findByCandidato(Candidato candidato);
+	Entrevista findByUrlGrabacion(String file_id);
 
-	List<Candidato> findByCandidato_Id(Integer idCandidato);
 }

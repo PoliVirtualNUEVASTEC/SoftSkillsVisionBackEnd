@@ -36,8 +36,8 @@ public class EmocionServicio implements IEmocionServicio {
 	}
 
 	@Override
-	public Emocion getEmocionPorId(int id) {
-		return emocionRepositorio.findById(id).orElse(null);
+	public Emocion getEmocionPorId(int id_emocion) {
+		return emocionRepositorio.findById(id_emocion).orElse(null);
 	}
 
 	@Override
@@ -46,8 +46,8 @@ public class EmocionServicio implements IEmocionServicio {
 	}
 
 	@Override
-	public void deleteEmocion(int id) {
-		emocionRepositorio.deleteById(id);
+	public void deleteEmocion(int id_emocion) {
+		emocionRepositorio.deleteById(id_emocion);
 	}
 
 	public List<EmocionHelper> getEmocion(String file_id, String url) {

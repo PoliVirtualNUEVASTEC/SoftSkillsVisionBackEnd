@@ -13,10 +13,10 @@ import java.time.LocalDate;
 public class Entrevista {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private int id;
+	private int id_entrevista;
 	@ManyToOne
 	@JoinColumn(
-			name = "id_candidato_fk",
+			name = "id_candidato",
 			foreignKey = @ForeignKey(name = "id_candidato_fk")
 	)
 	private Candidato candidato;

@@ -13,7 +13,7 @@ import lombok.*;
 public class HabilidadesBlandas {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private int id;
+	private int id_habilidades_blandas;
 	private String nombre;
 	private String descripcion;
 }

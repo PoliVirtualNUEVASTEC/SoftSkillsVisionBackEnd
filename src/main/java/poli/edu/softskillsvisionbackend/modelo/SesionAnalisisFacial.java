@@ -14,7 +14,7 @@ public class SesionAnalisisFacial {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private int id_sesion_analisis_facial;
 
     @ManyToOne
     @JoinColumn(

@@ -20,8 +20,8 @@ public class HabilidadesBlandasServicio implements IHabilidadesBlandas {
 	}
 
 	@Override
-	public HabilidadesBlandas getHabilidadesBlandasPorId(int id) {
-		return habilidadesBlandasRepositorio.findById(id).orElse(null);
+	public HabilidadesBlandas getHabilidadesBlandasPorId(int id_habilidades_blandas) {
+		return habilidadesBlandasRepositorio.findById(id_habilidades_blandas).orElse(null);
 	}
 
 	@Override
@@ -30,7 +30,7 @@ public class HabilidadesBlandasServicio implements IHabilidadesBlandas {
 	}
 
 	@Override
-	public void deleteHabilidadesBlandas(int id) {
-		habilidadesBlandasRepositorio.deleteById(id);
+	public void deleteHabilidadesBlandas(int id_habilidades_blandas) {
+		habilidadesBlandasRepositorio.deleteById(id_habilidades_blandas);
 	}
 }

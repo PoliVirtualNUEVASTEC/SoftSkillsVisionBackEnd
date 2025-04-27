@@ -37,7 +37,7 @@ public class CargoController {
 	@PutMapping("/updateCargo/{id}")
 	public Cargo editarCargo(@PathVariable int id, @RequestBody Cargo cargo){
 		Cargo cargo1 = new Cargo();
-		cargo1 = cargoServicio.getCargoPorId(cargo.getId());
+		cargo1 = cargoServicio.getCargoPorId(cargo.getId_cargo());
 		cargo1.setNombre(cargo.getNombre());
 		cargo1.setDescripcion(cargo.getDescripcion());
 		return cargoServicio.saveCargoServicio(cargo1);

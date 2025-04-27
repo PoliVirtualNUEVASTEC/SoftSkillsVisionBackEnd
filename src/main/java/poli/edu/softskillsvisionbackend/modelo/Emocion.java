@@ -13,7 +13,7 @@ import lombok.*;
 public class Emocion {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private int id;
+	private int id_emocion;
 	@JsonProperty("emotion")
 	private String emotion;
 	@JsonProperty("score")

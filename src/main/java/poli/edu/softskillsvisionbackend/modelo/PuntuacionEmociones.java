@@ -10,11 +10,11 @@ import lombok.*;
 public class PuntuacionEmociones {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private int id_puntuacion_emociones;
 	@ManyToOne
 	@JoinColumn(
 			name = "id_candidato",
-			foreignKey = @ForeignKey(name = "id_candidato")
+			foreignKey = @ForeignKey(name = "fk_id_candidato")
 	)
 	private Candidato candidato;
 	private double puntuacion_felicidad;
@@ -26,7 +26,7 @@ public class PuntuacionEmociones {
 	private double puntuacion_neutro;
 
 	public PuntuacionEmociones(PuntuacionEmociones puntuacionEmociones) {
-		this.id = puntuacionEmociones.getId();
+		this.id_puntuacion_emociones = puntuacionEmociones.getId_puntuacion_emociones();
 		this.candidato = puntuacionEmociones.getCandidato();
 		this.puntuacion_felicidad = puntuacionEmociones.getPuntuacion_felicidad();
 		this.puntuacion_enojo = puntuacionEmociones.getPuntuacion_enojo();

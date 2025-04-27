@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface IPuntuacionEmocionesServicio {
 	public List<PuntuacionEmociones> listar();
-	public PuntuacionEmociones getPuntuacinesEmocionesPorId(int id);
+	public PuntuacionEmociones getPuntuacinesEmocionesPorId(int id_puntuacion_emociones);
 	public PuntuacionEmociones savePuntuacionEmociones(PuntuacionEmociones puntuacionEmociones);
-	public void deletePuntuacionEmociones(int id);
+	public void deletePuntuacionEmociones(int id_puntuacion_emociones);
 }

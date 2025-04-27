@@ -23,8 +23,8 @@ public class CargoHabilidadesRequeridaServicio implements ICargoHabilidadesReque
 	}
 
 	@Override
-	public CargoHabilidadesRequerida getCargoHabilidadesRequeridaPorId(int id) {
-		return cargoHabilidadesRequeridaRepositorio.findById(id).orElse(null);
+	public CargoHabilidadesRequerida getCargoHabilidadesRequeridaPorId(int id_cargo_habilidades_requerida) {
+		return cargoHabilidadesRequeridaRepositorio.findById(id_cargo_habilidades_requerida).orElse(null);
 	}
 
 	@Override
@@ -33,23 +33,15 @@ public class CargoHabilidadesRequeridaServicio implements ICargoHabilidadesReque
 	}
 
 	@Override
-	public void deleteCargoHabilidadesRequerida(int id) {
-		cargoHabilidadesRequeridaRepositorio.deleteById(id);
+	public void deleteCargoHabilidadesRequerida(int id_cargo_habilidades_requerida) {
+		cargoHabilidadesRequeridaRepositorio.deleteById(id_cargo_habilidades_requerida);
 	}
 	public List<CargoHabilidadesRequerida> findByCargo(Cargo cargo) {
 		return cargoHabilidadesRequeridaRepositorio.findByCargo(cargo);
 	}
 
-	public List<CargoHabilidadesRequerida> findByCargo_Id(Integer idCargo) {
-		return cargoHabilidadesRequeridaRepositorio.findByCargo_Id(idCargo);
-	}
-
 	public List<CargoHabilidadesRequerida> findByHabilidadesBlandas(HabilidadesBlandas habilidad) {
 		return cargoHabilidadesRequeridaRepositorio.findByHabilidadesBlandas(habilidad);
-	}
-
-	public List<CargoHabilidadesRequerida> findByHabilidadesBlandas_Id(Integer idHabilidadesBlandas) {
-		return cargoHabilidadesRequeridaRepositorio.findByHabilidadesBlandas_Id(idHabilidadesBlandas);
 	}
 
 }

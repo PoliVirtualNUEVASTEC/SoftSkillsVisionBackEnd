@@ -15,19 +15,19 @@ import lombok.Setter;
 public class CargoEntrevista {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private int id;
+	private int id_cargo_entrevista;
 
 	@ManyToOne
 	@JoinColumn(
 			name = "id_cargo",
-			foreignKey = @ForeignKey(name = "id_cargo")
+			foreignKey = @ForeignKey(name = "fk_id_cargo")
 	)
 	private Cargo cargo;
 
 	@ManyToOne
 	@JoinColumn(
 			name = "id_entrevista",
-			foreignKey = @ForeignKey(name = "id_entrevista")
+			foreignKey = @ForeignKey(name = "fk_id_entrevista")
 	)
 	private Entrevista entrevista;
 

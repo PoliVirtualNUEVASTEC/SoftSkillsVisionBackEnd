@@ -20,8 +20,8 @@ public class CargoEntrevistaServicio implements ICargoEntrevistaServicio {
 	}
 
 	@Override
-	public CargoEntrevista getCargoEntrevistaPorId(int id) {
-		return cargoEntrevistaRepositorio.findById(id).orElse(null);
+	public CargoEntrevista getCargoEntrevistaPorId(int id_cargo_entrevista) {
+		return cargoEntrevistaRepositorio.findById(id_cargo_entrevista).orElse(null);
 	}
 
 	@Override
@@ -30,16 +30,16 @@ public class CargoEntrevistaServicio implements ICargoEntrevistaServicio {
 	}
 
 	@Override
-	public void deleteCargoEntrevista(int id) {
-		cargoEntrevistaRepositorio.deleteById(id);
+	public void deleteCargoEntrevista(int id_cargo_entrevista) {
+		cargoEntrevistaRepositorio.deleteById(id_cargo_entrevista);
 	}
 
-	public List<CargoEntrevista> findByCargo(Cargo cargo) {
+	public CargoEntrevista findByCargo(Cargo cargo) {
 		return cargoEntrevistaRepositorio.findByCargo(cargo);
 	}
 
-	public List<CargoEntrevista> findByCargo_Id(Entrevista entrevista) {
+	public CargoEntrevista findByEntrevista(Entrevista entrevista) {
 		return cargoEntrevistaRepositorio.findByEntrevista(entrevista);
-
 	}
+
 }

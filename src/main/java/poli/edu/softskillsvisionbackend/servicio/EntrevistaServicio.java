@@ -21,8 +21,8 @@ public class EntrevistaServicio implements IEntrevistaServicio {
 	}
 
 	@Override
-	public Entrevista getEntrevistaPorId(int id) {
-		return entrevistaRepositorio.findById(id).orElse(null);
+	public Entrevista getEntrevistaPorId(int id_entrevista) {
+		return entrevistaRepositorio.findById(id_entrevista).orElse(null);
 	}
 
 	@Override
@@ -31,15 +31,17 @@ public class EntrevistaServicio implements IEntrevistaServicio {
 	}
 
 	@Override
-	public void deleteEntrevista(int id) {
-		entrevistaRepositorio.deleteById(id);
+	public void deleteEntrevista(int id_entrevista) {
+		entrevistaRepositorio.deleteById(id_entrevista);
 	}
 
-	public List<Candidato> findByCandidato(Candidato candidato){
+	public Entrevista findByCandidato(Candidato candidato){
 		return entrevistaRepositorio.findByCandidato(candidato);
 	}
-	public List<Candidato> findByCandidato_Id(Integer idCandidato){
-		return entrevistaRepositorio.findByCandidato_Id(idCandidato);
+
+	public Entrevista findByUrlGrabacion(String file_id){
+		return entrevistaRepositorio.findByUrlGrabacion(file_id);
 	}
+
 
 }
