@@ -69,15 +69,28 @@ public class RelacionEmocionHabilidadServicio implements IRelacionEmocionHabilid
 		this.listaEmHB.sort( (a,b) -> Integer.compare(a.getHabilidadesBlandas().getId_habilidades_blandas(),b.getHabilidadesBlandas().getId_habilidades_blandas()) );
 
 		String nombreHabilidad = listaEmHB.get(0).getHabilidadesBlandas().getNombre().toUpperCase();
+		int reccorrido = 0;
+		int sizeListEmociones = listaEmociones.size();
+		int indexEmocion = 0;
 		for (int i = 0; i < listaPuntuaciones.size(); i++) {
 
-			bandera = false;
-			for (int j = 0; j < listaEmHB.size(); j++) {
+			bandera = true;
+			reccorrido = 0;
+			int j = 0;
+			int sizeListEmHabilidades = listaEmHB.size();
+			indexEmocion = 0;
+			//Este ciclo for reccorre por cada habilidad blanda que hay almacenada
+			do {
 
-				emocionComparar = listaEmHB.get(j).getEmocion().getEmotion();
+				if (indexEmocion == sizeListEmociones){
+					indexEmocion = 0;
+				}
+				emocionComparar = listaEmociones.get(indexEmocion).getEmotion();
+				indexEmocion++;
 				//System.out.println("Emocion a comparar: :" + emocionComparar);
 				rango_min =listaEmHB.get(j).getRango_min();
 				rango_max =listaEmHB.get(j).getRango_max();
+
 				
 				//rango_medio = rango_medio + (rango_max - rango_min);
 
@@ -85,68 +98,83 @@ public class RelacionEmocionHabilidadServicio implements IRelacionEmocionHabilid
 					case "NEUTRO":
 						puntuacion = listaPuntuaciones.get(i).getPuntuacion_neutro();
 						//puntuacion_media = puntuacion_media + puntuacion;
-						bandera = estaDentroRango(puntuacion, rango_min, rango_max);
-
+						bandera = estaDentroRango(puntuacion, rango_min, rango_max, "NEUTRO");
+						reccorrido++;
 						break;
 					case "FELICIDAD":
 						puntuacion = listaPuntuaciones.get(i).getPuntuacion_felicidad();
 						//puntuacion_media = puntuacion_media + puntuacion;
-						bandera = estaDentroRango(puntuacion, rango_min, rango_max);
+						bandera = estaDentroRango(puntuacion, rango_min, rango_max, "FELICIDAD");
+						reccorrido++;
 						break;
 					case "TRISTEZA":
 						puntuacion = listaPuntuaciones.get(i).getPuntuacion_tristeza();
 						//puntuacion_media = puntuacion_media + puntuacion;
-						bandera = estaDentroRango(puntuacion, rango_min, rango_max);
-						
+						bandera = estaDentroRango(puntuacion, rango_min, rango_max, "TRISTEZA");
+						reccorrido++;
 						break;
 					case "ENOJO":
 						puntuacion = listaPuntuaciones.get(i).getPuntuacion_enojo();
 						//puntuacion_media = puntuacion_media + puntuacion;
-						bandera = estaDentroRango(puntuacion, rango_min, rango_max);
+
+						bandera = estaDentroRango(puntuacion, rango_min, rango_max, "ENOJO");
+						reccorrido++;
 						break;
 					case "MIEDO":
 						puntuacion = listaPuntuaciones.get(i).getPuntuacion_miedo();
 						//puntuacion_media = puntuacion_media + puntuacion;
-						bandera = estaDentroRango(puntuacion, rango_min, rango_max);
+						bandera = estaDentroRango(puntuacion, rango_min, rango_max, "MIEDO");
+						reccorrido++;
 						break;
 					case "DESAGRADO":
 						puntuacion = listaPuntuaciones.get(i).getPuntuacion_desagrado();
 						//puntuacion_media = puntuacion_media + puntuacion;
-						bandera = estaDentroRango(puntuacion, rango_min, rango_max);
+						bandera = estaDentroRango(puntuacion, rango_min, rango_max, "DESAGRADO");
+						reccorrido++;
 						break;
 					case "SORPRESA":
 						puntuacion = listaPuntuaciones.get(i).getPuntuacion_sorpresa();
 						//puntuacion_media = puntuacion_media + puntuacion;
-						bandera = estaDentroRango(puntuacion, rango_min, rango_max);
+						bandera = estaDentroRango(puntuacion, rango_min, rango_max,"SORPRESA");
+						reccorrido++;
 						break;
 				}
-				if (nombreHabilidad.equals(listaEmHB.get(j).getHabilidadesBlandas().getNombre().toUpperCase()) && bandera && ((j + 1) % listaEmociones.size() == 0)) {
+
+				if (nombreHabilidad.equals(listaEmHB.get(j).getHabilidadesBlandas().getNombre().toUpperCase()) && bandera && ( reccorrido == ( sizeListEmociones))) {
 					this.candidatosHabilidadBlandaHelper = new CandidatoHabilidadBlandaHelper();
 					this.candidatosHabilidadBlandaHelper.setCandidato(listaPuntuaciones.get(i).getCandidato());
 					this.candidatosHabilidadBlandaHelper.setHabilidadesBlandas(listaEmHB.get(j).getHabilidadesBlandas());
 					this.candidatosHBHelper.add(this.candidatosHabilidadBlandaHelper);
 				}
+				if (reccorrido == sizeListEmociones) { reccorrido = 0; }
+				nombreHabilidad = listaEmHB.get(j).getHabilidadesBlandas().getNombre().toUpperCase();
+				j++;
 
-				nombreHabilidad = listaEmHB.get(j).getHabilidadesBlandas().getNombre();
+				if (!bandera) {
+					while ( ( (j < sizeListEmHabilidades) && listaEmHB.get(j - 1).getHabilidadesBlandas().getId_habilidades_blandas() == listaEmHB.get(j).getHabilidadesBlandas().getId_habilidades_blandas())
+								){
+						j++;
+					}
+					if ( j != sizeListEmHabilidades){
+						nombreHabilidad = listaEmHB.get(j).getHabilidadesBlandas().getNombre().toUpperCase();
+						bandera = true;
+					}
+
+				}
+
 			}
-
+			while (j < sizeListEmHabilidades);
 
 		}
-
-
-		//System.out.println("--axlmcFjh--")
-
-
 
 		return this.candidatosHBHelper;
 	}
-	public boolean estaDentroRango(double puntuacion, double minimo, double maximo){
-		puntuacion = puntuacion;
-		if (puntuacion >= minimo && puntuacion <= maximo) {
-			return true;
-		} else {
-			return false;
-		}
+	public boolean estaDentroRango(double puntuacion, double minimo, double maximo, String emocion){
+		boolean estaDentroRango = puntuacion >= minimo && puntuacion <= maximo;
+
+		System.out.println( minimo + " - " + puntuacion + " - " + maximo);
+		return estaDentroRango;
+
 	}
 
 }
