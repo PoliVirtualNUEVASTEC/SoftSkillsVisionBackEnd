@@ -9,13 +9,14 @@ import java.util.List;
 
 @Service
 public class RelacionEmocionHabilidadServicio implements IRelacionEmocionHabilidadServicio {
+	private final CandidatoServicio candidatoServicio;
+	private final HabilidadesBlandasServicio habilidadesBlandasServicio;
 	//Lista de puntuación de emociones
 	private List<PuntuacionEmociones> listaPuntuaciones;
 	private PuntuacionEmocionesServicio puntuacionEmocionesServicio;
 
 	//Lista de habilidades
 	private List<HabilidadesBlandas> listaHB;
-	private HabilidadesBlandasServicio HBServicio;
 
 	//Private
 	List<Emocion> listaEmociones = new ArrayList<>();
@@ -39,20 +40,21 @@ public class RelacionEmocionHabilidadServicio implements IRelacionEmocionHabilid
 											HabilidadesBlandasServicio habilidadesBlandasServicio,
 											EmocionHabilidadesBlandasServicio emocionHabilidadesServicio,
 											EmocionServicio emocionServicio,
-											CandidatoHabilidadServicio candidatoHabilidadServicio
+											CandidatoHabilidadServicio candidatoHabilidadServicio, CandidatoServicio candidatoServicio
 											) {
 
 		this.puntuacionEmocionesServicio = puntuacionEmocionesServicio;
-		this.HBServicio = habilidadesBlandasServicio;
+		this.habilidadesBlandasServicio = habilidadesBlandasServicio;
 		this.emocionHabilidadesServicio = emocionHabilidadesServicio;
 		this.emocionServicio = emocionServicio;
 		this.candidatoHabilidadServicio = candidatoHabilidadServicio;
+		this.candidatoServicio = candidatoServicio;
 
 	}
 
 
 	@Override
-	public List<CandidatoHabilidadBlandaHelper> comparePuntuacionToRango() {
+	public void comparePuntuacionToRango() {
 
 		this.candidatosHabilidadBlandaHelper = new CandidatoHabilidadBlandaHelper();
 		this.candidatosHBHelper = new ArrayList<>();
@@ -159,7 +161,24 @@ public class RelacionEmocionHabilidadServicio implements IRelacionEmocionHabilid
 				//Se valida si hay un cambio de habilidad blanda para comparar las puntuaciones de cada candidato con rango puntuación de cada emoción por cada habilidad
 				if (nombreHabilidad.equals(listaEmHB.get(j).getHabilidadesBlandas().getNombre().toUpperCase()) && bandera && ( reccorrido == ( sizeListEmociones))) {
 
+					int id_aux;
 					this.candidato = listaPuntuaciones.get(i).getCandidato();
+					id_aux = candidato.getId_candidato();
+
+					Candidato candidato1 = candidatoServicio.getCandidatoPorId(id_aux);
+
+					if (candidato1 != null) {
+						candidato.setId_candidato(id_aux);
+					}
+
+					HabilidadesBlandas habilidadesBlandas1 = new HabilidadesBlandas();
+					id_aux = listaEmHB.get(j).getHabilidadesBlandas().getId_habilidades_blandas();
+					habilidadesBlandas1 = habilidadesBlandasServicio.getHabilidadesBlandasPorId(id_aux);
+
+					if (habilidadesBlandas1 != null) {
+						habilidadesBlandas1.setId_habilidades_blandas(id_aux);
+					}
+
 					this.habilidadesBlandas = listaEmHB.get(j).getHabilidadesBlandas();
 					this.candidatoHabilidad.setCandidato(candidato);
 					this.candidatoHabilidad.setHabilidad(habilidadesBlandas);
@@ -188,12 +207,6 @@ public class RelacionEmocionHabilidadServicio implements IRelacionEmocionHabilid
 			while (j < sizeListEmHabilidades);
 
 		}
-
-		//Recorremos la lista de habilidades blandas que almacenamos
-
-
-
-		return this.candidatosHBHelper;
 	}
 	public boolean estaDentroRango(double puntuacion, double minimo, double maximo, String emocion){
 		boolean estaDentroRango = puntuacion >= minimo && puntuacion <= maximo;
