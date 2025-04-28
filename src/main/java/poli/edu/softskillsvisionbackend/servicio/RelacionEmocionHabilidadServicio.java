@@ -27,8 +27,9 @@ public class RelacionEmocionHabilidadServicio implements IRelacionEmocionHabilid
 	private List<EmocionHabilidadesBlandas> listaEmHB;
 	private EmocionHabilidadesBlandasServicio emocionHabilidadesServicio;
 
-	private  CandidatoHabilidadBlandaHelper candidatosHabilidadBlandaHelper;
+	private CandidatoHabilidadBlandaHelper candidatosHabilidadBlandaHelper;
 	private List<CandidatoHabilidadBlandaHelper> candidatosHBHelper;
+	private HabilidadesBlandas habilidadesBlandas;
 
 	public RelacionEmocionHabilidadServicio(PuntuacionEmocionesServicio puntuacionEmocionesServicio,
 											HabilidadesBlandasServicio habilidadesBlandasServicio,
@@ -55,7 +56,7 @@ public class RelacionEmocionHabilidadServicio implements IRelacionEmocionHabilid
 
 		//Obtención de listas
 		this.listaHB = new ArrayList<>();
-		this.listaHB = this.HBServicio.listar(); //Listado de habilidades blandas almacenadas
+		//this.listaHB = this.HBServicio.listar(); //Listado de habilidades blandas almacenadas
 
 		this.listaEmHB = new ArrayList<>();
 		this.listaEmHB = this.emocionHabilidadesServicio.listar(); //Lista de emociones y habilidades blandas
@@ -65,6 +66,7 @@ public class RelacionEmocionHabilidadServicio implements IRelacionEmocionHabilid
 
 		this.listaEmociones = this.emocionServicio.listar();//Obtención de emociones
 		double rango_min = 0, rango_max = 0, rango_medio = 0, puntuacion_media = 0, puntuacion = 0;
+
 
 		this.listaEmHB.sort( (a,b) -> Integer.compare(a.getHabilidadesBlandas().getId_habilidades_blandas(),b.getHabilidadesBlandas().getId_habilidades_blandas()) );
 

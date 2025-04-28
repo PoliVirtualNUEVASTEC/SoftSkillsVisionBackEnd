@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import lombok.*;
 
 import java.time.LocalDate;
+import java.util.List;
+
 @Entity
 @AllArgsConstructor
 @Getter
@@ -19,9 +21,11 @@ public class Candidato {
 	private String segundoNombre;
 	private String correo;
 	private boolean consentimientoDatos;
-	LocalDate fechaRegistro;
-	LocalDate fechaNacimiento;
-	String genero;
+	private LocalDate fechaRegistro;
+	private LocalDate fechaNacimiento;
+	private String genero;
+	@OneToMany(mappedBy = "candidato")
+	private List<CandidatoHabilidad> habilidades;
 
 	public void setPrimerNombreApellidoFromVideoname(String nombreVideo) {
 		String[] splitNombre = nombreVideo.split("_");
@@ -51,4 +55,6 @@ public class Candidato {
 		this.genero = candidato.getGenero();
 		
 	}
+
+
 }

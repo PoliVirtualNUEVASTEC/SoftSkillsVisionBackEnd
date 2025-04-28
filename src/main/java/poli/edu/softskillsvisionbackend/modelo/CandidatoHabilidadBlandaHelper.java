@@ -2,6 +2,8 @@ package poli.edu.softskillsvisionbackend.modelo;
 
 import lombok.*;
 
+import java.util.List;
+
 @AllArgsConstructor
 @NoArgsConstructor
 @Getter
