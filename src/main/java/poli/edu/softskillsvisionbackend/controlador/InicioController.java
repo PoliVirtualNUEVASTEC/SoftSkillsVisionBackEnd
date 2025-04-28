@@ -56,7 +56,7 @@ public class InicioController {
 	@GetMapping("/RelacionEmocionConHabilidad")
 	public List<CandidatoHabilidadBlandaHelper> habilidadesConHabilidad(){
 		List<CandidatoHabilidadBlandaHelper> listaCandidatoHabilidadBlandaHelper = new ArrayList<>();
-		listaCandidatoHabilidadBlandaHelper = relacionEmocionHabilidadServicio.comparePuntuacionToRango();
+
 		return listaCandidatoHabilidadBlandaHelper;
 	}
 

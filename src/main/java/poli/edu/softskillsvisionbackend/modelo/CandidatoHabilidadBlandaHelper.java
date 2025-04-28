@@ -11,7 +11,7 @@ import java.util.List;
 public class CandidatoHabilidadBlandaHelper {
 
 	Candidato candidato;
-	HabilidadesBlandas habilidadesBlandas;
+	List<HabilidadesBlandas> habilidadesBlandas;
 
 
 }

@@ -8,5 +8,6 @@ import java.util.List;
 public interface IRelacionEmocionHabilidadServicio {
 
 
-	public List<CandidatoHabilidadBlandaHelper> comparePuntuacionToRango();
+	public void comparePuntuacionToRango();
+
 }

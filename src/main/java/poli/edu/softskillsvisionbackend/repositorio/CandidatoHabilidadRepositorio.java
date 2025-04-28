@@ -6,9 +6,12 @@ import poli.edu.softskillsvisionbackend.modelo.CandidatoHabilidad;
 import poli.edu.softskillsvisionbackend.modelo.Entrevista;
 import poli.edu.softskillsvisionbackend.modelo.HabilidadesBlandas;
 
+import java.util.List;
+
 public interface CandidatoHabilidadRepositorio extends JpaRepository<CandidatoHabilidad, Integer> {
 
-	CandidatoHabilidad findAllByCandidato(Candidato candidato);
+	List<CandidatoHabilidad> findAllByCandidatoOrderByCandidatoAsc(Candidato candidato);
 
 	CandidatoHabilidad findAllByHabilidad(HabilidadesBlandas habilidad);
+
 }

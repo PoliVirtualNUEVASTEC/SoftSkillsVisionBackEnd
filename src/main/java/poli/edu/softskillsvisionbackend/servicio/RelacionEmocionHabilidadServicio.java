@@ -208,6 +208,48 @@ public class RelacionEmocionHabilidadServicio implements IRelacionEmocionHabilid
 
 		}
 	}
+
+	public List<CandidatoHabilidadBlandaHelper> listarCandidatosConhabilidades(){
+		List<CandidatoHabilidadBlandaHelper> listaCandidatoHabilidadBlandaHelper = new ArrayList<>();
+		List<CandidatoHabilidad> listaCandHab = new ArrayList<>();
+		List<HabilidadesBlandas> listHab = new ArrayList<>();
+		HabilidadesBlandas blandas = new HabilidadesBlandas();
+		listaCandHab = this.candidatoHabilidadServicio.listarOrdenIdCandidato();
+		CandidatoHabilidadBlandaHelper candidatoHabilidadBlandaHelper = new CandidatoHabilidadBlandaHelper();
+		int id_cand = -1;
+		int id_aux = -1;
+		Candidato can = new Candidato();
+
+		id_cand = listaCandHab.get(0).getCandidato().getId_candidato();
+		can = candidatoServicio.getCandidatoPorId(id_cand);
+		candidatoHabilidadBlandaHelper.setCandidato(can);
+
+		for (int i = 0; i < listaCandHab.size(); i++) {
+
+			if(listaCandHab.get(i).getCandidato().getId_candidato() != id_cand){
+				can = new Candidato();
+				can = candidatoServicio.getCandidatoPorId(id_cand);
+				id_cand = listaCandHab.get(i).getCandidato().getId_candidato();
+				candidatoHabilidadBlandaHelper.setCandidato(can);
+				blandas = new HabilidadesBlandas();
+				blandas = listaCandHab.get(i).getHabilidad();
+				listHab.add(blandas);
+				candidatoHabilidadBlandaHelper.setHabilidadesBlandas(listHab);
+
+
+			}else {
+				blandas  = new HabilidadesBlandas();
+				blandas = listaCandHab.get(i).getHabilidad();
+				listHab.add(blandas);
+				candidatoHabilidadBlandaHelper.setHabilidadesBlandas(listHab);
+			}
+
+
+			listaCandidatoHabilidadBlandaHelper.add(candidatoHabilidadBlandaHelper);
+		}
+		return listaCandidatoHabilidadBlandaHelper;
+	}
+
 	public boolean estaDentroRango(double puntuacion, double minimo, double maximo, String emocion){
 		boolean estaDentroRango = puntuacion >= minimo && puntuacion <= maximo;
 
