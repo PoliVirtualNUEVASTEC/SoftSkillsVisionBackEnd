@@ -24,8 +24,6 @@ public class Candidato {
 	private LocalDate fechaRegistro;
 	private LocalDate fechaNacimiento;
 	private String genero;
-	@OneToMany(mappedBy = "candidato")
-	private List<CandidatoHabilidad> habilidades;
 
 	public void setPrimerNombreApellidoFromVideoname(String nombreVideo) {
 		String[] splitNombre = nombreVideo.split("_");

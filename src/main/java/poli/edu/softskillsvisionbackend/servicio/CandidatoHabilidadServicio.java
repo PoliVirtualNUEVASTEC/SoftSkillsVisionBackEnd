@@ -25,7 +25,7 @@ public class CandidatoHabilidadServicio implements ICandidatoHabilidadServicio {
 	}
 
 	@Override
-	public CandidatoHabilidad saveCandidato(CandidatoHabilidad candidatoHabilidad) {
+	public CandidatoHabilidad saveCandidatoHabilidad(CandidatoHabilidad candidatoHabilidad) {
 		return candidatoHabilidadRepositorio.save(candidatoHabilidad);
 	}
 

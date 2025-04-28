@@ -4,9 +4,11 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import poli.edu.softskillsvisionbackend.modelo.Candidato;
 import poli.edu.softskillsvisionbackend.modelo.CandidatoHabilidad;
 import poli.edu.softskillsvisionbackend.modelo.Entrevista;
+import poli.edu.softskillsvisionbackend.modelo.HabilidadesBlandas;
 
 public interface CandidatoHabilidadRepositorio extends JpaRepository<CandidatoHabilidad, Integer> {
 
 	CandidatoHabilidad findAllByCandidato(Candidato candidato);
-	CandidatoHabilidad findAllByEntrevista(Entrevista entrevista);
+
+	CandidatoHabilidad findAllByHabilidad(HabilidadesBlandas habilidad);
 }

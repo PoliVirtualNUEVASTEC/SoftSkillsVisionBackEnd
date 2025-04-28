@@ -18,6 +18,4 @@ public class HabilidadesBlandas {
 	private int id_habilidades_blandas;
 	private String nombre;
 	private String descripcion;
-	@OneToMany(mappedBy = "habilidad")
-	private List<CandidatoHabilidad> candidatos;
 }

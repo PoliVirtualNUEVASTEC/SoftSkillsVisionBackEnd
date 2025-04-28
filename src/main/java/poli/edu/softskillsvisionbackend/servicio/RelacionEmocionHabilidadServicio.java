@@ -2,11 +2,9 @@ package poli.edu.softskillsvisionbackend.servicio;
 
 import org.springframework.stereotype.Service;
 import poli.edu.softskillsvisionbackend.modelo.*;
-import poli.edu.softskillsvisionbackend.servicio.interfaces.IHabilidadesBlandas;
 import poli.edu.softskillsvisionbackend.servicio.interfaces.IRelacionEmocionHabilidadServicio;
 
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 
 @Service
@@ -31,15 +29,24 @@ public class RelacionEmocionHabilidadServicio implements IRelacionEmocionHabilid
 	private List<CandidatoHabilidadBlandaHelper> candidatosHBHelper;
 	private HabilidadesBlandas habilidadesBlandas;
 
+	private CandidatoHabilidad candidatoHabilidad;
+	private CandidatoHabilidadServicio candidatoHabilidadServicio;
+
+
+	private Candidato candidato;
+
 	public RelacionEmocionHabilidadServicio(PuntuacionEmocionesServicio puntuacionEmocionesServicio,
 											HabilidadesBlandasServicio habilidadesBlandasServicio,
 											EmocionHabilidadesBlandasServicio emocionHabilidadesServicio,
-											EmocionServicio emocionServicio) {
+											EmocionServicio emocionServicio,
+											CandidatoHabilidadServicio candidatoHabilidadServicio
+											) {
 
 		this.puntuacionEmocionesServicio = puntuacionEmocionesServicio;
 		this.HBServicio = habilidadesBlandasServicio;
 		this.emocionHabilidadesServicio = emocionHabilidadesServicio;
 		this.emocionServicio = emocionServicio;
+		this.candidatoHabilidadServicio = candidatoHabilidadServicio;
 
 	}
 
@@ -74,7 +81,13 @@ public class RelacionEmocionHabilidadServicio implements IRelacionEmocionHabilid
 		int reccorrido = 0;
 		int sizeListEmociones = listaEmociones.size();
 		int indexEmocion = 0;
+
+
+		//Ciclo for para recorrer la lista de puntuaciones por cada usuario
 		for (int i = 0; i < listaPuntuaciones.size(); i++) {
+
+			this.candidatoHabilidad = new CandidatoHabilidad();
+			this.candidato = new Candidato();
 
 			bandera = true;
 			reccorrido = 0;
@@ -83,6 +96,7 @@ public class RelacionEmocionHabilidadServicio implements IRelacionEmocionHabilid
 			indexEmocion = 0;
 			//Este ciclo for reccorre por cada habilidad blanda que hay almacenada
 			do {
+				this.habilidadesBlandas = new HabilidadesBlandas();
 
 				if (indexEmocion == sizeListEmociones){
 					indexEmocion = 0;
@@ -142,11 +156,17 @@ public class RelacionEmocionHabilidadServicio implements IRelacionEmocionHabilid
 						break;
 				}
 
+				//Se valida si hay un cambio de habilidad blanda para comparar las puntuaciones de cada candidato con rango puntuación de cada emoción por cada habilidad
 				if (nombreHabilidad.equals(listaEmHB.get(j).getHabilidadesBlandas().getNombre().toUpperCase()) && bandera && ( reccorrido == ( sizeListEmociones))) {
-					this.candidatosHabilidadBlandaHelper = new CandidatoHabilidadBlandaHelper();
-					this.candidatosHabilidadBlandaHelper.setCandidato(listaPuntuaciones.get(i).getCandidato());
-					this.candidatosHabilidadBlandaHelper.setHabilidadesBlandas(listaEmHB.get(j).getHabilidadesBlandas());
-					this.candidatosHBHelper.add(this.candidatosHabilidadBlandaHelper);
+
+					this.candidato = listaPuntuaciones.get(i).getCandidato();
+					this.habilidadesBlandas = listaEmHB.get(j).getHabilidadesBlandas();
+					this.candidatoHabilidad.setCandidato(candidato);
+					this.candidatoHabilidad.setHabilidad(habilidadesBlandas);
+
+					this.candidatoHabilidadServicio.saveCandidatoHabilidad(candidatoHabilidad);
+
+
 				}
 				if (reccorrido == sizeListEmociones) { reccorrido = 0; }
 				nombreHabilidad = listaEmHB.get(j).getHabilidadesBlandas().getNombre().toUpperCase();
@@ -168,6 +188,10 @@ public class RelacionEmocionHabilidadServicio implements IRelacionEmocionHabilid
 			while (j < sizeListEmHabilidades);
 
 		}
+
+		//Recorremos la lista de habilidades blandas que almacenamos
+
+
 
 		return this.candidatosHBHelper;
 	}
