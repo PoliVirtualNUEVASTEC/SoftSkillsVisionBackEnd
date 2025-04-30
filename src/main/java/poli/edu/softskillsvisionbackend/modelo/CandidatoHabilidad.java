@@ -24,4 +24,9 @@ public class CandidatoHabilidad {
 	@ManyToOne
 	@JoinColumn(name = "id_habilidad")
 	private HabilidadesBlandas habilidad;
+
+	public CandidatoHabilidad ( CandidatoHabilidad candidatoHabilidad ){
+		this.candidato = candidatoHabilidad.getCandidato();
+		this.habilidad = candidatoHabilidad.getHabilidad();
+	}
 }

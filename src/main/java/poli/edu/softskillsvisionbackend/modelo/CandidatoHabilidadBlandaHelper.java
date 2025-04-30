@@ -14,4 +14,9 @@ public class CandidatoHabilidadBlandaHelper {
 	List<HabilidadesBlandas> habilidadesBlandas;
 
 
+	public CandidatoHabilidadBlandaHelper (CandidatoHabilidadBlandaHelper andidatoHabilidadBlandaHelper) {
+		this.candidato = andidatoHabilidadBlandaHelper.candidato;
+		this.habilidadesBlandas = andidatoHabilidadBlandaHelper.habilidadesBlandas;
+	}
+
 }
