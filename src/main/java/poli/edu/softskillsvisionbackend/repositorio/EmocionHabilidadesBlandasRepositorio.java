@@ -9,7 +9,7 @@ import java.util.List;
 
 public interface EmocionHabilidadesBlandasRepositorio extends JpaRepository<EmocionHabilidadesBlandas, Integer> {
 	List<Emocion> findByEmocion(Emocion emocion);
-	List<HabilidadesBlandas> findByHabilidadesBlandas(HabilidadesBlandas habilidad);
-
+	List<EmocionHabilidadesBlandas> findByHabilidadesBlandas(HabilidadesBlandas habilidad);
+	void deleteByHabilidadesBlandas(HabilidadesBlandas habilidad);
 
 }

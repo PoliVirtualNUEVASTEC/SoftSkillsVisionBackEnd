@@ -1,11 +1,15 @@
 package poli.edu.softskillsvisionbackend.servicio;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import poli.edu.softskillsvisionbackend.modelo.*;
 import poli.edu.softskillsvisionbackend.repositorio.EmocionHabilidadesBlandasRepositorio;
 import poli.edu.softskillsvisionbackend.servicio.interfaces.IEmocionHabilidadesBlandasServicio;
 
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -13,6 +17,9 @@ public class EmocionHabilidadesBlandasServicio implements IEmocionHabilidadesBla
 
 	@Autowired
 	private EmocionHabilidadesBlandasRepositorio emocionHabilidadesBlandasRepositorio;
+
+	@Autowired
+	private HabilidadesBlandasServicio habilidadesBlandasServicio;
 
 	@Override
 	public List<EmocionHabilidadesBlandas> listar() {
@@ -38,7 +45,15 @@ public class EmocionHabilidadesBlandasServicio implements IEmocionHabilidadesBla
 		return this.emocionHabilidadesBlandasRepositorio.findByEmocion(emocion);
 
 	}
-	List<HabilidadesBlandas> findByHabilidades( HabilidadesBlandas habilidad ){
+	public List<EmocionHabilidadesBlandas> findByHabilidades( HabilidadesBlandas habilidad ){
 		return this.emocionHabilidadesBlandasRepositorio.findByHabilidadesBlandas(habilidad);
 	}
+
+	public void deleteAllHabilidadBlanda( int id_habilidades_blandas ){
+		HabilidadesBlandas habilidad = new HabilidadesBlandas();
+		habilidad = habilidadesBlandasServicio.getHabilidadesBlandasPorId(id_habilidades_blandas);
+
+		this.emocionHabilidadesBlandasRepositorio.deleteByHabilidadesBlandas(habilidad);
+	}
+
 }
