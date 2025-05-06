@@ -5,10 +5,7 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.web.bind.annotation.*;
 import poli.edu.softskillsvisionbackend.modelo.*;
 import poli.edu.softskillsvisionbackend.repositorio.PuntuacionEmocionesRepositorio;
-import poli.edu.softskillsvisionbackend.servicio.CandidatoServicio;
-import poli.edu.softskillsvisionbackend.servicio.EmocionServicio;
-import poli.edu.softskillsvisionbackend.servicio.PuntuacionEmocionesServicio;
-import poli.edu.softskillsvisionbackend.servicio.RelacionEmocionHabilidadServicio;
+import poli.edu.softskillsvisionbackend.servicio.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -25,26 +22,36 @@ public class InicioController {
 	private CandidatoServicio candidatoServicio;
 	private PuntuacionEmocionesServicio puntuacionEmocionesServicio;
 	private RelacionEmocionHabilidadServicio relacionEmocionHabilidadServicio;
+	private CandidatoHabilidadServicio candidatoHabilidadServicio;
 
+	private final String urlPython = "http://localhost:8000/analyze-drive?file_id=";
 
 	public InicioController(EmocionServicio emocionServicio,
 							CandidatoServicio candidatoServicio,
+							CandidatoHabilidadServicio candidatoHabilidadServicio,
 							PuntuacionEmocionesServicio puntuacionEmocionesServicio,
 							PuntuacionEmocionesRepositorio puntuacionEmocionesRepositorio,
 							RelacionEmocionHabilidadServicio relacionEmocionHabilidadServicio) {
 		this.emocionServicio = emocionServicio;
 		this.candidatoServicio = candidatoServicio;
+		this.candidatoHabilidadServicio = candidatoHabilidadServicio;
 		this.puntuacionEmocionesServicio = puntuacionEmocionesServicio;
 		this.puntuacionEmocionesRepositorio = puntuacionEmocionesRepositorio;
 		this.relacionEmocionHabilidadServicio = relacionEmocionHabilidadServicio;
 	}
 
 	//Petición al servicio de Python de analisis facial y obtención de emociones
-	@GetMapping("/getEmociones")
-	public void getEmociones(@RequestParam String file_id, @RequestParam int id_cargo){
-		List<EmocionHelper> listaEmociones = emocionServicio.getEmocion(file_id, "http://localhost:8000/analyze-drive?file_id=");
+	//https://drive.google.com/drive/folders/1SIiUPEmfQCwFfO3JIqGRlWjIKkQBqQkw?usp=sharing
+	@GetMapping("/procesar/videos/google-drive")
+	public void getEmociones(@RequestParam String file_id){
+		String id = emocionServicio.getFile_Id(file_id);
 
-		puntuacionEmocionesServicio.saveCandidatoAndPuntuacion(listaEmociones, file_id, id_cargo);
+
+		List<EmocionHelper> listaEmociones = emocionServicio.getEmocion(id, urlPython);
+
+		this.puntuacionEmocionesServicio.saveCandidatoAndPuntuacion(listaEmociones, file_id);
+		this.candidatoHabilidadServicio.comparePuntuacionToRango();
+
 	}
 
 	@GetMapping("/getCandidatos")

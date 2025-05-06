@@ -64,7 +64,7 @@ public class PuntuacionEmocionesServicio implements IPuntuacionEmocionesServicio
 	}
 
 	//saveCandidatoAndPuntuación: Se encarga de recibir la lista de emociones detectada en python y almacenar la información
-	public void saveCandidatoAndPuntuacion (List<EmocionHelper> listaEmocionesHelper,	String file_id, int id_cargo){
+	public void saveCandidatoAndPuntuacion (List<EmocionHelper> listaEmocionesHelper,	String file_id){
 		Boolean reproceso = false;
 		Candidato candidato = new Candidato();
 		PuntuacionEmociones puntuacionEmociones = new PuntuacionEmociones();
@@ -73,7 +73,7 @@ public class PuntuacionEmocionesServicio implements IPuntuacionEmocionesServicio
 
 		String regex = ".*?_.*?_(\\d{4}-\\d{2}-\\d{2})\\..*";
 		Pattern pattern = Pattern.compile(regex);
-		cargo = cargoServicio.getCargoPorId(id_cargo);
+		//cargo = cargoServicio.getCargoPorId(id_cargo);
 		int idsesionAnalisisFacial = -1;
 
 
@@ -109,31 +109,31 @@ public class PuntuacionEmocionesServicio implements IPuntuacionEmocionesServicio
 			for (int j = 0; j < listaEmocionesHelper.get(i).getEmocions().size(); j++) {
 				switch (listaEmocionesHelper.get(i).getEmocions().get(j).getEmotion().toUpperCase()) {
 					case  "NEUTRO":
-						puntuacion = 100*listaEmocionesHelper.get(i).getEmocions().get(j).getScore();
+						puntuacion = 10*listaEmocionesHelper.get(i).getEmocions().get(j).getScore();
 						puntuacionEmociones.setPuntuacion_neutro(puntuacion);
 						break;
 					case "FELICIDAD":
-						puntuacion = 100*listaEmocionesHelper.get(i).getEmocions().get(j).getScore();
+						puntuacion = 10*listaEmocionesHelper.get(i).getEmocions().get(j).getScore();
 						puntuacionEmociones.setPuntuacion_felicidad(puntuacion);
 						break;
 					case "TRISTEZA" :
-						puntuacion = 100*listaEmocionesHelper.get(i).getEmocions().get(j).getScore();
+						puntuacion = 10*listaEmocionesHelper.get(i).getEmocions().get(j).getScore();
 						puntuacionEmociones.setPuntuacion_tristeza(puntuacion);
 						break;
 					case "ENOJO":
-						puntuacion = 100*listaEmocionesHelper.get(i).getEmocions().get(j).getScore();
+						puntuacion = 10*listaEmocionesHelper.get(i).getEmocions().get(j).getScore();
 						puntuacionEmociones.setPuntuacion_enojo(puntuacion);
 						break;
 					case "MIEDO":
-						puntuacion = 100*listaEmocionesHelper.get(i).getEmocions().get(j).getScore();
+						puntuacion = 10*listaEmocionesHelper.get(i).getEmocions().get(j).getScore();
 						puntuacionEmociones.setPuntuacion_miedo(puntuacion);
 						break;
 					case "DESAGRADO" :
-						puntuacion = 100*listaEmocionesHelper.get(i).getEmocions().get(j).getScore();
+						puntuacion = 10*listaEmocionesHelper.get(i).getEmocions().get(j).getScore();
 						puntuacionEmociones.setPuntuacion_desagrado(puntuacion);
 						break;
 					case "SORPRESA":
-						puntuacion = 100*listaEmocionesHelper.get(i).getEmocions().get(j).getScore();
+						puntuacion = 10*listaEmocionesHelper.get(i).getEmocions().get(j).getScore();
 						puntuacionEmociones.setPuntuacion_sorpresa(puntuacion);
 						break;
 				}
@@ -170,11 +170,11 @@ public class PuntuacionEmocionesServicio implements IPuntuacionEmocionesServicio
 				sesionAnalisisFacialServicio.saveSesionAnalisisFacial(sesionAnalisisFacial);//Almacenando sesion facial
 
 				//Almacenando los id de cargo y entrevista relacionado, si cargo existe
-				if (cargo != null) {
+				/**if (cargo != null) {
 					cargo.setId_cargo(id_cargo);
 					cargoEntrevista.setCargo(cargo);
 					cargoEntrevista.setEntrevista(entrevista);
-				}
+				}**/
 
 			nombreVideo = "";
 		}

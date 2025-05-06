@@ -63,4 +63,19 @@ public class EmocionServicio implements IEmocionServicio {
 			return Collections.emptyList();
 		}
 	}
+//https://drive.google.com/drive/folders/1hnSxOFj6bgEO3leGPIj-kD0lpc_JR3DW?usp=drive_link
+	public String getFile_Id(String urlDrive) {
+		String file_Id = "";
+		String regex = "https://drive\\.google\\.com/drive/folders/([a-zA-Z0-9_-]+)";
+		java.util.regex.Pattern pattern = java.util.regex.Pattern.compile(regex);
+		java.util.regex.Matcher matcher = pattern.matcher(urlDrive);
+
+		if (matcher.find()) {
+			urlDrive = matcher.group(1); // Devuelve el ID de la carpeta
+			return urlDrive;
+		} else {
+			return null; // No se encontró un ID válido
+		}
+		//return file_Id;
+	}
 }

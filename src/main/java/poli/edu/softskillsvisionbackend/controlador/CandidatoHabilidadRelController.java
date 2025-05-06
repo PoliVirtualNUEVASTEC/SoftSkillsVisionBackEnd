@@ -21,11 +21,6 @@ public class CandidatoHabilidadRelController {
 
 
 
-	@GetMapping("/getAll")
-	public List<CandidatoHabilidadBlandaHelper> getAll() {
-		List<CandidatoHabilidadBlandaHelper> lista = new ArrayList<>();
-		lista = emocionHabilidadServicio.listarCandidatosConhabilidades();
-		return lista;
-	}
+
 
 }
