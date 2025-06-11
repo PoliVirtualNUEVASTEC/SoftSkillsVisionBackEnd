@@ -17,7 +17,7 @@ public class InicioController {
 
 	private final EmocionServicio emocionServicio;
 	private final PuntuacionEmocionesRepositorio puntuacionEmocionesRepositorio;
-	private Candidato candidato;
+	//private Candidato candidato;
 	private PuntuacionEmociones puntuacionEmociones;
 	private CandidatoServicio candidatoServicio;
 	private PuntuacionEmocionesServicio puntuacionEmocionesServicio;

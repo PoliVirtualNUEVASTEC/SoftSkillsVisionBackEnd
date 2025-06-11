@@ -22,7 +22,8 @@ public class Candidato {
 	private String correo;
 	private boolean consentimientoDatos;
 	private LocalDate fechaRegistro;
-	private LocalDate fechaNacimiento;
+	//private LocalDate fechaNacimiento;
+	private String rangoEdad;
 	private String genero;
 
 	public void setPrimerNombreApellidoFromVideoname(String nombreVideo) {
@@ -37,8 +38,9 @@ public class Candidato {
 		this.correo = "";
 		this.consentimientoDatos = false;
 		this.fechaRegistro = LocalDate.now();
-		this.fechaNacimiento = LocalDate.now();
+		//this.fechaNacimiento = LocalDate.now();
 		this.genero = genero;
+		this.rangoEdad = rangoEdad;
 	}
 	public Candidato (Candidato candidato){
 		this.id_candidato = candidato.getId_candidato();
@@ -49,8 +51,9 @@ public class Candidato {
 		this.correo = candidato.getCorreo();
 		this.consentimientoDatos = candidato.isConsentimientoDatos();
 		this.fechaRegistro = candidato.getFechaRegistro();
-		this.fechaNacimiento = candidato.getFechaNacimiento();
+		//this.fechaNacimiento = candidato.getFechaNacimiento();
 		this.genero = candidato.getGenero();
+		this.rangoEdad = candidato.getRangoEdad();
 		
 	}
 

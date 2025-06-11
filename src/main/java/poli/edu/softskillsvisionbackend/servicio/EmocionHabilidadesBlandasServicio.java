@@ -4,6 +4,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.Pageable;
+//import javax.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Service;
 import poli.edu.softskillsvisionbackend.modelo.*;
 import poli.edu.softskillsvisionbackend.repositorio.EmocionHabilidadesBlandasRepositorio;
@@ -23,7 +24,9 @@ public class EmocionHabilidadesBlandasServicio implements IEmocionHabilidadesBla
 
 	@Override
 	public List<EmocionHabilidadesBlandas> listar() {
-		return this.emocionHabilidadesBlandasRepositorio.findAll();
+		var lista = this.emocionHabilidadesBlandasRepositorio.findAll();
+		lista.sort((a, b) -> Integer.compare(a.getHabilidadesBlandas().getId_habilidades_blandas(), b.getHabilidadesBlandas().getId_habilidades_blandas()));
+		return lista;
 	}
 
 	@Override
@@ -31,10 +34,18 @@ public class EmocionHabilidadesBlandasServicio implements IEmocionHabilidadesBla
 		return this.emocionHabilidadesBlandasRepositorio.findById(id).orElse(null);
 	}
 
+	 // o jakarta.persistence.EntityNotFoundException según tu versión de Spring Boot/JPA
+
+// ... otras importaciones
+
 	@Override
-	public EmocionHabilidadesBlandas saveEmocionHabilidadesBlandas(EmocionHabilidadesBlandas emocionHabilidadesBlandas) {
-		return this.emocionHabilidadesBlandasRepositorio.save(emocionHabilidadesBlandas);
+	public EmocionHabilidadesBlandas saveEmocionHabilidadesBlandas(EmocionHabilidadesBlandas emocionHabilidadesBlandas, int id_habilidades_blandas) {
+
+
+
+		return emocionHabilidadesBlandasRepositorio.save(emocionHabilidadesBlandas);
 	}
+
 
 	@Override
 	public void deleteEmocionHabilidadesBlandas(int id) {

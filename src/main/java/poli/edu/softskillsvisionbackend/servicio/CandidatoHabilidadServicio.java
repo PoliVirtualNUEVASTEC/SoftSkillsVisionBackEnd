@@ -61,7 +61,6 @@ public class CandidatoHabilidadServicio implements ICandidatoHabilidadServicio {
 
 	public void comparePuntuacionToRango() {
 
-
 		this.candidatosHBHelper = new ArrayList<>();
 		this.listaEmociones = new ArrayList<>();
 
@@ -82,7 +81,7 @@ public class CandidatoHabilidadServicio implements ICandidatoHabilidadServicio {
 		double rango_min = 0, rango_max = 0, rango_medio = 0, puntuacion_media = 0, puntuacion = 0;
 
 
-		this.listaEmHB.sort((a, b) -> Integer.compare(a.getHabilidadesBlandas().getId_habilidades_blandas(), b.getHabilidadesBlandas().getId_habilidades_blandas()));
+		//this.listaEmHB.sort((a, b) -> Integer.compare(a.getHabilidadesBlandas().getId_habilidades_blandas(), b.getHabilidadesBlandas().getId_habilidades_blandas()));
 
 		String nombreHabilidad = listaEmHB.getFirst().getHabilidadesBlandas().getNombre().toUpperCase();
 		int reccorrido = 0;
@@ -216,47 +215,6 @@ public class CandidatoHabilidadServicio implements ICandidatoHabilidadServicio {
 		}
 	}
 
-	/*public List<CandidatoHabilidadBlandaHelper> listarCandidatosConhabilidades(){
-		List<CandidatoHabilidadBlandaHelper> listaCandidatoHabilidadBlandaHelper = new ArrayList<>();
-		List<CandidatoHabilidad> listaCandHab = new ArrayList<>();
-		List<HabilidadesBlandas> listHab = new ArrayList<>();
-		HabilidadesBlandas blandas = new HabilidadesBlandas();
-
-		listaCandHab = listarOrdenIdCandidato();
-		CandidatoHabilidadBlandaHelper candidatoHabilidadBlandaHelper = new CandidatoHabilidadBlandaHelper();
-		int id_cand = -1;
-		int id_aux = -1;
-		Candidato can = new Candidato();
-
-		id_cand = listaCandHab.getFirst().getCandidato().getId_candidato();
-		can = candidatoServicio.getCandidatoPorId(id_cand);
-		candidatoHabilidadBlandaHelper.setCandidato(can);
-
-		for (int i = 0; i < listaCandHab.size(); i++) {
-
-			if(listaCandHab.get(i).getCandidato().getId_candidato() != id_cand){
-				can = new Candidato();
-				can = candidatoServicio.getCandidatoPorId(id_cand);
-				id_cand = listaCandHab.get(i).getCandidato().getId_candidato();
-				candidatoHabilidadBlandaHelper.setCandidato(can);
-				blandas = new HabilidadesBlandas();
-				blandas = listaCandHab.get(i).getHabilidad();
-				listHab.add(blandas);
-				candidatoHabilidadBlandaHelper.setHabilidadesBlandas(listHab);
-
-
-			}else {
-				blandas  = new HabilidadesBlandas();
-				blandas = listaCandHab.get(i).getHabilidad();
-				listHab.add(blandas);
-				candidatoHabilidadBlandaHelper.setHabilidadesBlandas(listHab);
-			}
-
-
-			listaCandidatoHabilidadBlandaHelper.add(candidatoHabilidadBlandaHelper);
-		}
-		return listaCandidatoHabilidadBlandaHelper;
-	}*/
 
 	public List<CandidatoHabilidadBlandaHelper> listarCandidatosConhabilidades() {
 		List<CandidatoHabilidadBlandaHelper> listaResultado = new ArrayList<>();
@@ -281,7 +239,7 @@ public class CandidatoHabilidadServicio implements ICandidatoHabilidadServicio {
 					listaResultado.add(helperActual);
 				}
 
-				// Preparamos para el nuevo candidato
+				// Se prepara el nuevo candidato
 				helperActual = new CandidatoHabilidadBlandaHelper();
 				habilidadesDelCandidatoActual = new ArrayList<>();
 
@@ -293,10 +251,9 @@ public class CandidatoHabilidadServicio implements ICandidatoHabilidadServicio {
 				idCandidatoAnterior = idCandidatoActual;
 			}
 
-			// Añadimos la habilidad al candidato actual
-			// Es importante asegurarse de que 'habilidadesDelCandidatoActual' no sea null aquí
+			// Se añade la habilidad al candidato actual y se evalua que habilidades del candidato actual no esté vacio
 			if (habilidadesDelCandidatoActual != null) {
-				// Opcional: Evitar duplicados si una misma habilidad pudiera aparecer múltiples veces para un candidato en listaCandHab
+				//Evitar duplicados de habilidades
 				if (!habilidadesDelCandidatoActual.contains(relacion.getHabilidad())) {
 					habilidadesDelCandidatoActual.add(relacion.getHabilidad());
 				}

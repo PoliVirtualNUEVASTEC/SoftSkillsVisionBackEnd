@@ -5,6 +5,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.web.bind.annotation.*;
 import poli.edu.softskillsvisionbackend.modelo.CandidatoHabilidadBlandaHelper;
+import poli.edu.softskillsvisionbackend.modelo.Emocion;
 import poli.edu.softskillsvisionbackend.modelo.EmocionHabilidadesBlandas;
 import poli.edu.softskillsvisionbackend.modelo.HabilidadesBlandas;
 import poli.edu.softskillsvisionbackend.servicio.EmocionHabilidadesBlandasServicio;
@@ -47,11 +48,12 @@ public class EmocionHabilidadController {
 
 	@PostMapping("/saveHabilidades")
 	public HabilidadesBlandas saveHabilidades(@RequestBody HabilidadesBlandas habilidades){
+
 		return habilidadServicio.saveHabilidadesBlandas(habilidades);
 	}
 
-	@PostMapping("/saveHabilidadesRango")
-	public EmocionHabilidadesBlandas saveHabilidadesRango(@RequestBody EmocionHabilidadesBlandas emocionHabilidadesBlandas){
-		return emocionHabilidadesBlandasServicio.saveEmocionHabilidadesBlandas(emocionHabilidadesBlandas);
+	@PostMapping("/saveHabilidadesRango/{id_habilidades_blandas}")
+	public EmocionHabilidadesBlandas saveHabilidadesRango(@RequestBody EmocionHabilidadesBlandas emocionHabilidadesBlandas, @PathVariable int id_habilidades_blandas){
+		return emocionHabilidadesBlandasServicio.saveEmocionHabilidadesBlandas(emocionHabilidadesBlandas, id_habilidades_blandas);
 	}
 }

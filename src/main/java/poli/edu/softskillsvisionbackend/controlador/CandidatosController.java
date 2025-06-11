@@ -34,7 +34,8 @@ public class CandidatosController {
 			candidatoActualizar.setFechaRegistro(candidato.getFechaRegistro());
 			candidatoActualizar.setGenero(candidato.getGenero());
 			candidatoActualizar.setCorreo(candidato.getCorreo());
-			candidatoActualizar.setFechaNacimiento(candidato.getFechaNacimiento());
+			//candidatoActualizar.setFechaNacimiento(candidato.getFechaNacimiento());
+			candidatoActualizar.setRangoEdad(candidato.getRangoEdad());
 			candidatoActualizar.setConsentimientoDatos(candidato.isConsentimientoDatos());
 			candidatoActualizar.setPrimerApellido(candidato.getPrimerApellido());
 			candidatoActualizar.setPrimerNombre(candidato.getPrimerNombre());

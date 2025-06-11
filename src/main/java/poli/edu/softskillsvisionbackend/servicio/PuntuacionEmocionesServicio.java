@@ -64,7 +64,7 @@ public class PuntuacionEmocionesServicio implements IPuntuacionEmocionesServicio
 	}
 
 	//saveCandidatoAndPuntuación: Se encarga de recibir la lista de emociones detectada en python y almacenar la información
-	public void saveCandidatoAndPuntuacion (List<EmocionHelper> listaEmocionesHelper,	String file_id){
+	public void saveCandidatoAndPuntuacion (List<EmocionHelper> listaEmocionesHelper, String file_id){
 		Boolean reproceso = false;
 		Candidato candidato = new Candidato();
 		PuntuacionEmociones puntuacionEmociones = new PuntuacionEmociones();
@@ -83,7 +83,7 @@ public class PuntuacionEmocionesServicio implements IPuntuacionEmocionesServicio
 			this.cargoEntrevista = new CargoEntrevista();
 			Entrevista entrevista1 = new Entrevista();
 
-			
+			//Consulta si existe entrevista para el candidato, si existe se actuliza la información que hay del candidato
 			entrevista1 = this.entrevistaServicio.findByUrlGrabacion(listaEmocionesHelper.get(i).getId_video());
 			if (entrevista1 != null) {
 				reproceso = true;
@@ -100,6 +100,7 @@ public class PuntuacionEmocionesServicio implements IPuntuacionEmocionesServicio
 					this.cargoEntrevista = cargoEntrevistaServicio.findByEntrevista(entrevista1);
 				}
 			}
+
 			nombreVideo = listaEmocionesHelper.get(i).getNombre_video();
 			candidato.setPrimerNombreApellidoFromVideoname(nombreVideo);
 			candidato.setFechaRegistro(LocalDate.now());

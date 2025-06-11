@@ -9,7 +9,7 @@ public interface IEmocionHabilidadesBlandasServicio {
 
 	public List<EmocionHabilidadesBlandas> listar();
 	public EmocionHabilidadesBlandas getEmocionHabilidadesBlandasPorId(int id);
-	public EmocionHabilidadesBlandas saveEmocionHabilidadesBlandas(EmocionHabilidadesBlandas emocionHabilidadesBlandas);
+	public EmocionHabilidadesBlandas saveEmocionHabilidadesBlandas(EmocionHabilidadesBlandas emocionHabilidadesBlandas, int id_habilidades_blandas);
 	public void deleteEmocionHabilidadesBlandas(int id);
 
 }
